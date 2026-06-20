@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Intelligence Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◆</span>
+    <div>
+      <h1>Sales Intelligence</h1>
+      
+    </div>
+  </div>
+  <div class="topbar-meta">
+    <span class="dot pulse"></span>
+    <span id="last-updated">Loading data…</span>
+  </div>
+</header>
+
+<main class="dashboard">
+
+  <section class="kpi-row" id="kpi-row">
+    <div class="kpi-card" data-kpi="total_revenue">
+      <span class="kpi-label">Total Revenue</span>
+      <span class="kpi-value">—</span>
+      <span class="kpi-foot">across all orders</span>
+    </div>
+    <div class="kpi-card" data-kpi="total_orders">
+      <span class="kpi-label">Total Orders</span>
+      <span class="kpi-value">—</span>
+      <span class="kpi-foot">processed transactions</span>
+    </div>
+    <div class="kpi-card" data-kpi="avg_order_value">
+      <span class="kpi-label">Avg Order Value</span>
+      <span class="kpi-value">—</span>
+      <span class="kpi-foot">per transaction</span>
+    </div>
+    <div class="kpi-card" data-kpi="total_units">
+      <span class="kpi-label">Units Sold</span>
+      <span class="kpi-value">—</span>
+      <span class="kpi-foot">items shipped</span>
+    </div>
+  </section>
+
+  <section class="grid-row">
+    <div class="panel panel-wide">
+      <div class="panel-head">
+        <h2>Monthly Revenue Trend</h2>
+        <span class="panel-tag">GET /api/sales-trend</span>
+      </div>
+      <canvas id="trendChart"></canvas>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Revenue by Region</h2>
+        
+      </div>
+      <canvas id="regionChart"></canvas>
+    </div>
+  </section>
+
+  <section class="grid-row">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Revenue by Category</h2>
+        
+      </div>
+      <canvas id="categoryChart"></canvas>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Top 5 Products</h2>
+      </div>
+      <table class="product-table" id="productTable">
+        <thead>
+          <tr><th>Product</th><th>Category</th><th>Units</th><th>Revenue</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
